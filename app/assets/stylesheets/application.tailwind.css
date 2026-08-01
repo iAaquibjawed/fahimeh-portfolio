@@ -1,0 +1,37 @@
+@import "tailwindcss";
+
+@theme {
+  --font-family-sans: "Syne", ui-sans-serif, system-ui, sans-serif;
+  --font-family-serif: "Fraunces", ui-serif, Georgia, serif;
+  --color-paper: #f4efe6;
+  --color-ink: #141821;
+  --color-ink-muted: #4a5568;
+  --color-accent: #c2410c;
+  --color-accent-soft: #fed7aa;
+  --color-line: rgba(20, 24, 33, 0.12);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-paper text-ink antialiased font-sans;
+  }
+
+  ::selection {
+    @apply bg-accent-soft text-ink;
+  }
+}
+
+@utility bg-mesh {
+  background-color: var(--color-paper);
+  background-image:
+    radial-gradient(ellipse 120% 80% at 100% 0%, rgba(194, 65, 12, 0.08) 0%, transparent 55%),
+    radial-gradient(ellipse 80% 60% at 0% 100%, rgba(20, 24, 33, 0.04) 0%, transparent 50%);
+}
+
+@utility text-balance {
+  text-wrap: balance;
+}
